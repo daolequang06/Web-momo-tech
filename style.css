@@ -736,6 +736,7 @@ input:focus, select:focus { border-color: var(--pink) !important; box-shadow: 0 
 .auth-intro {
   position: relative;
   isolation: isolate;
+  container-type: inline-size;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -818,6 +819,14 @@ input:focus, select:focus { border-color: var(--pink) !important; box-shadow: 0 
   .auth-intro-foot { margin-top: 10px; }
   .auth-form-side { padding: 24px 20px; }
   .account-dropdown { right: -4px; width: min(260px, calc(100vw - 30px)); }
+}
+
+@container (max-width: 760px) {
+  .auth-intro-content h1 { font-size: clamp(22px, 6cqi, 29px); line-height: 1.12; }
+  .auth-intro-content h1 .auth-title-primary { display: flex; flex-direction: column; align-items: center; }
+  .auth-intro-content h1 .auth-title-line,
+  .auth-intro-content h1 .auth-title-line-offset { max-width: 100%; text-align: center; }
+  .auth-intro-content h1 .auth-title-tagline { white-space: normal; text-wrap: balance; }
 }
 
 .role-switcher select:disabled { cursor: not-allowed; opacity: .82; }
