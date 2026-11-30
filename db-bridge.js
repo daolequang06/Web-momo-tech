@@ -301,11 +301,8 @@
     originalLogout(message);
   };
 
-  request("/health").then(info => {
-    // The health check can finish after login; never cover an authenticated session.
-    if (!authSession.authenticated) renderAuthGate("login");
-  }).catch(error => {
+  request("/health").catch(error => {
     console.error("SQLite API chưa chạy:", error);
-    renderAuthGate("login", "SQLite API chưa chạy. Hãy mở VS Code và chạy start-sqlite.ps1 trước khi đăng nhập.");
+    setAuthMessage("Không kết nối được máy chủ. Hãy thử tải lại trang hoặc kiểm tra trạng thái dịch vụ.");
   });
 })();
