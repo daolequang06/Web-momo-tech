@@ -2294,6 +2294,8 @@ document.addEventListener("submit", async event => {
 
 // Authentication is required every time the app page is opened or refreshed.
 render();
+document.getElementById("authLoginTab")?.addEventListener("click", () => renderAuthGate("login"));
+document.getElementById("authRegisterTab")?.addEventListener("click", () => renderAuthGate("register"));
 initializeAuthentication();
 
 
