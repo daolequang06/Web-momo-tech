@@ -1,0 +1,15 @@
+.git
+.dotnet-home
+.nuget
+database
+portable
+server/bin
+server/obj
+.env
+**/.env
+!**/.env.example
+**/bin
+**/obj
+**/.dotnet-home
+**/.nuget
+**/database

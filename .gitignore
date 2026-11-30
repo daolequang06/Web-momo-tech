@@ -1,0 +1,17 @@
+.dotnet-home/
+.nuget/
+server/bin/
+server/obj/
+database/app.sqlite
+database/app.sqlite-shm
+database/app.sqlite-wal
+portable/PrivacyFirstAI/database/
+.env
+**/.env
+!**/.env.example
+**/bin/
+**/obj/
+**/.dotnet-home/
+**/.nuget/
+**/database/*.sqlite*
+portable/

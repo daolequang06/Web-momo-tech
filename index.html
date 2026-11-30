@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff6f9">
+  <title>Privacy-First AI | Workspace</title>
+  <link rel="icon" type="image/png" href="assets/privacy-first-ai-logo.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=money-visibility-2">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Privacy-First AI">
+        <img class="brand-logo-image" src="assets/privacy-first-ai-logo.png?v=2" alt="">
+      </a>
+      <div class="workspace-switch">
+        <div class="workspace-name"><b id="workspaceTitle">Không gian cá nhân</b><small id="workspaceSubtitle">Trải nghiệm mua sắm an toàn</small></div>
+        <span class="chevron">⌄</span>
+      </div>
+      <div id="sidebarNavigation"></div>
+      <div class="sidebar-bottom">
+        <div class="privacy-mini"><span class="privacy-mini-icon">✓</span><div><b id="sidebarStatusTitle">Bạn đang được bảo vệ</b><small id="sidebarStatusText">Luôn kiểm soát quyết định mua hàng</small></div></div>
+        <div class="profile-button" id="profileButton">
+          <button class="profile-button-open" id="sidebarProfileOpenButton" type="button" aria-label="Mở trang cá nhân">
+            <span class="profile-avatar" id="sidebarAvatar">?</span>
+            <span class="profile-meta"><b id="sidebarProfileName">Tài khoản</b><small id="profileRole">Người mua</small></span>
+          </button>
+          <button class="more profile-more-button" id="sidebarMoreButton" type="button" aria-label="Mở menu tài khoản" aria-haspopup="true" aria-expanded="false" aria-controls="accountDropdown">⋯</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenu" type="button" aria-label="Mở menu">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="breadcrumbCurrent">Tổng quan</strong></div>
+        <div class="topbar-actions">
+          <label class="role-switcher"><span>Vai trò</span>
+            <select id="roleSelect" aria-label="Chọn vai trò">
+              <option value="buyer">Người mua</option>
+              <option value="seller">Người bán</option>
+            </select>
+          </label>
+          <button class="icon-button" id="helpButton" type="button" title="Trợ giúp">?</button>
+          <button class="icon-button notification-button" id="notificationButton" type="button" title="Thông báo">♧<i></i></button>
+          <button class="top-avatar account-trigger" id="accountMenuButton" type="button" aria-label="Mở trang cá nhân">AN</button>
+          <button class="icon-button account-more-trigger" id="accountMenuMoreButton" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="accountDropdown" aria-label="Mở menu tài khoản">⋮</button>
+          <div class="account-dropdown" id="accountDropdown" hidden>
+            <div class="account-dropdown-head">
+              <span class="account-dropdown-avatar" id="accountDropdownAvatar">AN</span>
+              <span class="account-dropdown-meta">
+                <b id="accountDropdownName">Tài khoản</b>
+                <small id="accountDropdownEmail">Chưa đăng nhập</small>
+                <em id="accountDropdownRole">Người mua</em>
+              </span>
+            </div>
+            <div class="account-dropdown-divider"></div>
+            <button class="account-menu-item" id="menuProfileButton" type="button"><span>◉</span> Trang cá nhân</button>
+            <button class="account-menu-item" id="menuSettingsButton" type="button"><span>⚙</span> Cài đặt</button>
+            <button class="account-menu-item" id="menuAccountSettingsButton" type="button"><span>⚙</span> Tài khoản &amp; bảo mật</button>
+            <button class="account-menu-item danger" id="menuLogoutButton" type="button"><span>↪</span> Đăng xuất</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="content"></main>
+      <footer class="app-footer">
+        <span>© 2026 Privacy-First AI</span>
+        <span><i class="footer-online"></i> Giao diện bản demo</span>
+        <span class="footer-role" id="footerRole">Không gian người mua</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Đóng">×</button>
+      <div class="modal-icon">✓</div>
+      <div class="eyebrow">XÁC NHẬN CỦA NGƯỜI DÙNG</div>
+      <h2 id="modalTitle">Xác nhận hành động</h2>
+      <p id="modalText">Vui lòng kiểm tra thông tin.</p>
+      <div class="modal-summary" id="modalSummary"></div>
+      <div class="modal-actions">
+        <button class="button button-quiet" id="modalCancel" type="button">Quay lại</button>
+        <button class="button button-primary" id="modalConfirm" type="button">Tôi xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+
+  <section class="auth-gate" id="authGate" hidden aria-label="Đăng nhập Privacy-First AI">
+    <div class="auth-layout">
+      <div class="auth-intro">
+        <a class="auth-brand" href="#" aria-label="Privacy-First AI"><img src="assets/privacy-first-ai-logo.png?v=2" alt=""></a>
+        <div class="auth-intro-content">
+          <div class="auth-kicker">Your Private Workspace</div>
+          <h1>
+            <span class="auth-title-primary">
+              <span class="auth-title-line">Mua sắm và</span>
+              <span class="auth-title-line auth-title-line-offset">kinh doanh</span>
+            </span>
+            <span class="auth-title-tagline">an tâm hơn mỗi ngày.</span>
+          </h1>
+          <p>Một không gian dành riêng cho bạn — với quyền riêng tư và quyền kiểm soát luôn được đặt lên hàng đầu.</p>
+        </div>
+        <div class="auth-intro-foot">PRIVACY-FIRST AI · WORKSPACE DEMO</div>
+      </div>
+      <div class="auth-form-side">
+        <div class="auth-form-card">
+          <div class="auth-form-heading">
+            <div><b>Chào mừng bạn</b><small>Đăng nhập để tiếp tục vào không gian của mình</small></div>
+          </div>
+          <div class="auth-mode-tabs">
+            <button type="button" data-auth-mode="login" id="authLoginTab">Đăng nhập</button>
+            <button type="button" data-auth-mode="register" id="authRegisterTab">Tạo tài khoản</button>
+          </div>
+          <div id="authFormHost"></div>
+          <div class="auth-security-note"><span>▣</span><p>Mỗi lần mở lại trang web, bạn sẽ cần đăng nhập lại. Không lưu trạng thái đăng nhập trên thiết bị sau khi thoát.</p></div>
+          <div class="auth-demo-warning" id="authDemoWarning">Tên hiển thị là thông tin người khác có thể thấy. Email chỉ dùng để đăng nhập; mật khẩu chỉ được lưu dưới dạng hash.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="api-config.js"></script>
+  <script src="script.js?v=money-visibility-2"></script>
+  <script src="db-bridge.js"></script>
+</body>
+</html>
