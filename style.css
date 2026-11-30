@@ -810,11 +810,6 @@ input:focus, select:focus { border-color: var(--pink) !important; box-shadow: 0 
   .auth-brand { width: 108px; height: 66px; }
   .auth-intro::before { background-position: center 43%; }
   .auth-intro-content { padding: 25px 0 10px; }
-  .auth-intro-content h1 { font-size: clamp(22px, 6vw, 29px); line-height: 1.12; }
-  .auth-intro-content h1 .auth-title-primary { display: flex; flex-direction: column; align-items: center; }
-  .auth-intro-content h1 .auth-title-line,
-  .auth-intro-content h1 .auth-title-line-offset { max-width: 100%; text-align: center; }
-  .auth-intro-content h1 .auth-title-tagline { white-space: normal; text-wrap: balance; }
   .auth-benefits { display: none; }
   .auth-intro-foot { margin-top: 10px; }
   .auth-form-side { padding: 24px 20px; }
@@ -822,10 +817,14 @@ input:focus, select:focus { border-color: var(--pink) !important; box-shadow: 0 
 }
 
 @container (max-width: 760px) {
-  .auth-intro-content h1 { font-size: clamp(22px, 6cqi, 29px); line-height: 1.12; }
-  .auth-intro-content h1 .auth-title-primary { display: flex; flex-direction: column; align-items: center; }
-  .auth-intro-content h1 .auth-title-line,
-  .auth-intro-content h1 .auth-title-line-offset { max-width: 100%; text-align: center; }
+  .auth-intro-content h1 { font-size: 29px; line-height: 1.12; }
+  .auth-intro-content h1 .auth-title-primary { display: block; }
+  .auth-intro-content h1 .auth-title-line { text-align: left; }
+  .auth-intro-content h1 .auth-title-line-offset {
+    max-width: 100%;
+    padding-left: clamp(64px, 20cqi, 145px);
+    text-align: left;
+  }
   .auth-intro-content h1 .auth-title-tagline { white-space: normal; text-wrap: balance; }
 }
 
